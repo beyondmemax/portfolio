@@ -50,7 +50,7 @@ function Boards({ reduced }: { reduced: boolean }) {
         <group key={L.kind} ref={(el) => { items.current[i] = el; }} position={[0, 0, L.z]}>
           <Float speed={reduced ? 0 : 1.4} rotationIntensity={reduced ? 0 : 0.6} floatIntensity={reduced ? 0 : 1.2}>
             <group rotation={[L.rot[0], L.rot[1], 0]} scale={L.s * scale}>
-              <Board3D kind={L.kind} />
+              <Board3D kind={L.kind} quality={90} />
             </group>
           </Float>
         </group>
@@ -63,6 +63,7 @@ export default function HeroScene({ active }: { active: boolean }) {
   const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
     <Canvas
+      shadows
       frameloop={active ? "always" : "never"}
       dpr={[1, 2]}
       camera={{ position: [0, 0, 16], fov: 35 }}

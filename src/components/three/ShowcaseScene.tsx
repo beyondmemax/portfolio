@@ -3,7 +3,6 @@
 import { useRef, type RefObject } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows } from "@react-three/drei";
 import Board3D from "./Board3D";
 import Studio from "./Studio";
 import { showcase } from "./showcaseList";
@@ -32,7 +31,7 @@ function Turntable({ progress }: { progress: RefObject<number> }) {
       if (!it) return;
       const near = Math.max(0, 1 - Math.abs(activeF - i)); // 1 when this board is in front
       const sp = specs[showcase[i].kind];
-      const base = 3.4 / Math.max(sp.w, sp.d); // every board ends up a similar size
+      const base = 4.1 / Math.max(sp.w, sp.d); // every board ends up a similar size
       const s = base * fit * (0.65 + near * 0.45);
       it.scale.setScalar(THREE.MathUtils.lerp(it.scale.x, s, k));
       // the front board sways to show itself off; the others turn slowly
@@ -56,7 +55,7 @@ function Turntable({ progress }: { progress: RefObject<number> }) {
             <group key={b.kind} position={[Math.sin(a) * R, 0, Math.cos(a) * R]}>
               <group ref={(el) => { items.current[i] = el; }}>
                 <group rotation={[0.85, 0, 0]}>
-                  <Board3D kind={b.kind} />
+                  <Board3D kind={b.kind} quality={200} />
                 </group>
               </group>
             </group>
@@ -70,6 +69,7 @@ function Turntable({ progress }: { progress: RefObject<number> }) {
 export default function ShowcaseScene({ progress, active }: { progress: RefObject<number>; active: boolean }) {
   return (
     <Canvas
+      shadows
       frameloop={active ? "always" : "never"}
       dpr={[1, 2]}
       camera={{ position: [0, 1.6, 9], fov: 35 }}
@@ -77,7 +77,6 @@ export default function ShowcaseScene({ progress, active }: { progress: RefObjec
     >
       <Studio />
       <Turntable progress={progress} />
-      <ContactShadows position={[0, -2.2, 0]} opacity={0.3} scale={14} blur={3.2} far={6} resolution={512} color="#4b4fa0" />
     </Canvas>
   );
 }

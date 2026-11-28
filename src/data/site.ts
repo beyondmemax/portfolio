@@ -46,7 +46,7 @@ export const profile = {
   role: "Engineer · Builder · Founder",
   location: "Queens, NYC",
   intro:
-    "Applied Physics student on Columbia's 3-2 Computer Engineering track. I've shipped apps a youth program runs on, won two prizes at NASA Space Apps, and co-founded a PC repair business. Give me a problem and I'll build the fix, from the code to the circuit board.",
+    "Applied Physics student on Columbia's 3-2 Computer Engineering track. I've shipped apps a youth program runs on, won two prizes at NASA Space Apps, and co-founded a PC building and repair business. Give me a problem and I'll build the fix, from the code to the circuit board.",
   github: "https://github.com/beyondmemax",
   // TODO: fill these in — they only show up once set
   email: "",
@@ -69,17 +69,6 @@ export const projects: Project[] = [
     highlight: "Homework attendance up vs. last year",
   },
   {
-    slug: "bcny-leaderboards",
-    title: "BCNY LeaderBoards",
-    tagline: "Gamified classroom platform.",
-    description:
-      "Leaderboards, point systems, prize voting, and role-based light/dark modes for tutors and students at BCNY.",
-    status: "live",
-    category: "web",
-    stack: ["Firebase", "JavaScript", "Auth"],
-    live: "https://bcny-leaderboards.web.app/",
-  },
-  {
     slug: "fotc-ny",
     title: "FOTC NY",
     tagline: "Mentorship tracking for Friends of the Children NY.",
@@ -94,7 +83,7 @@ export const projects: Project[] = [
   {
     slug: "fragmnt-site",
     title: "Fragmnt NYC",
-    tagline: "The site for my PC build & repair business.",
+    tagline: "The site for my PC building & repair business.",
     description:
       "Built from scratch in HTML, CSS and vanilla JS: booking animation system, scroll-split About page, floating-cloud reviews, Formspree forms.",
     status: "live",

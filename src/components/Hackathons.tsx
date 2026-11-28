@@ -31,6 +31,15 @@ export default function Hackathons() {
                 </div>
                 <div className="relative">
                   <h4 className="headline grad-text text-5xl">{h.project}</h4>
+                  {h.awards && h.awards.length > 0 && (
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {h.awards.map((a) => (
+                        <li key={a} className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3b5bfd] to-[#8b5cf6] px-3 py-1 text-xs font-semibold text-white shadow-md shadow-[#3b5bfd]/25">
+                          <span aria-hidden>🏆</span> {a}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <p className="eyebrow mt-3">My part · {h.role}</p>
                   <p className="mt-5 leading-relaxed text-ink/65">{h.description}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-1.5">

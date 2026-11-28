@@ -30,6 +30,7 @@ export type Hackathon = {
   description: string;
   stack: string[];
   link?: string;
+  awards?: string[]; // prizes won — counted in the "Hackathons won" stat
 };
 
 export type Role = {
@@ -157,6 +158,7 @@ export const hackathons: Hackathon[] = [
       "A web app that sends farmers crop updates using NASA Earth data. I built the Twilio texting so farmers get alerts without needing the app.",
     stack: ["NASA Data", "Twilio", "Vercel"],
     link: "https://cropaganda.garden",
+    awards: ["Best Use of Twilio in IoT Devices", "Best Domain Name · GoDaddy"],
   },
 ];
 

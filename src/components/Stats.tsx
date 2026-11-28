@@ -33,17 +33,17 @@ function CountUp({ n }: { n: number }) {
 export default function Stats() {
   const stats = [
     { n: projects.filter((p) => p.status === "live").length, label: "Projects live" },
-    { n: projects.filter((p) => p.status === "building").length, label: "In the lab" },
-    { n: hackathons.length, label: "Hackathons" },
-    { n: 5, label: "Boards on the bench" },
+    { n: projects.filter((p) => p.status === "building").length, label: "Projects in the works" },
+    { n: hackathons.filter((h) => h.awards?.length).length, label: "Hackathons won" },
+    { n: 5, label: "Boards worked with" },
   ];
   return (
     <section className="relative py-16">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 md:grid-cols-4">
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={(i % 4) as 0 | 1 | 2 | 3} className="card p-6">
-            <div className="headline grad-text text-5xl"><CountUp n={s.n} /></div>
-            <div className="mt-2 text-sm text-ink/55">{s.label}</div>
+            <div className="font-mono text-[0.7rem] uppercase tracking-[0.15em] text-ink/50">{s.label}</div>
+            <div className="headline grad-text mt-3 text-5xl"><CountUp n={s.n} /></div>
           </Reveal>
         ))}
       </div>

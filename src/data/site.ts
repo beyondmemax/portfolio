@@ -46,7 +46,7 @@ export const profile = {
   role: "Engineer · Builder · Founder",
   location: "Queens, NYC",
   intro:
-    "Applied Physics @ Queens College on the Columbia 3-2 Computer Engineering track. I build web apps people actually use, robots that sit on desks, and PCs that don't crash in Valorant.",
+    "Applied Physics student on Columbia's 3-2 Computer Engineering track. I've shipped apps a youth program runs on, won two prizes at NASA Space Apps, and co-founded a PC repair business. Give me a problem and I'll build the fix, from the code to the circuit board.",
   github: "https://github.com/beyondmemax",
   // TODO: fill these in — they only show up once set
   email: "",

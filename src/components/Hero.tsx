@@ -28,18 +28,17 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
         <p className="rise mb-8 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-4 py-1.5 text-sm text-ink/70 shadow-sm backdrop-blur">
-          <span className="live-dot" /> {profile.location} · open to internships
+          <span className="live-dot" /> Open to internships &amp; part-time roles
         </p>
 
         <h1 className="headline text-[clamp(2.8rem,8vw,6.5rem)] text-ink">
-          {["I", "build", "things"].map((w, i) => (
-            <span key={w} className="word mr-[0.22em]" style={{ animationDelay: `${0.1 + i * 0.08}s` }}>
+          {["Full", "stack,"].map((w, i) => (
+            <span key={w} className="word mr-[0.22em]" style={{ animationDelay: `${0.1 + i * 0.1}s` }}>
               {w}
             </span>
           ))}
           <br />
-          <span className="word mr-[0.22em]" style={{ animationDelay: "0.34s" }}>that</span>
-          <span className="word grad-text" style={{ animationDelay: "0.42s" }}>actually&nbsp;run.</span>
+          <span className="word grad-text sm:whitespace-nowrap" style={{ animationDelay: "0.34s" }}>down to the&nbsp;silicon.</span>
         </h1>
 
         <p className="rise mx-auto mt-8 max-w-xl text-lg leading-relaxed text-ink/60" style={{ animationDelay: "0.65s" }}>

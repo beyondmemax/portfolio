@@ -14,7 +14,7 @@ const layout: { kind: BoardKey; fx: number; fy: number; z: number; rot: [number,
   { kind: "pico", fx: 0.37, fy: 0.3, z: 0, rot: [1.1, -0.4, 0.25], s: 0.95 },
   { kind: "esp32", fx: 0.4, fy: -0.24, z: -0.5, rot: [0.9, -0.3, -0.35], s: 0.9 },
   { kind: "uno", fx: -0.39, fy: -0.26, z: 0, rot: [1.0, 0.45, 0.2], s: 0.8 },
-  { kind: "zero", fx: 0.2, fy: -0.42, z: -2.5, rot: [1.2, 0.1, 0.05], s: 0.75 },
+  { kind: "zero", fx: 0.27, fy: -0.43, z: -2.5, rot: [1.2, 0.1, 0.05], s: 0.75 },
 ];
 
 function Boards({ reduced }: { reduced: boolean }) {

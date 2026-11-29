@@ -20,7 +20,7 @@ export default function Projects() {
   const shown = projects.filter((p) => filter === "all" || p.category === filter || p.status === filter);
 
   return (
-    <section id="work" className="py-28">
+    <section id="work" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="flex flex-wrap items-end justify-between gap-8">
           <div>
@@ -50,7 +50,7 @@ export default function Projects() {
           </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:mt-14 md:grid-cols-2 lg:grid-cols-3">
           {shown.map((p, i) => (
             <Reveal key={filter + p.slug} delay={(i % 3) as 0 | 1 | 2} className="h-full">
               <ProjectCard project={p} index={projects.indexOf(p)} />

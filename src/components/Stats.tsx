@@ -38,10 +38,10 @@ export default function Stats() {
     { n: 5, label: "Boards worked with" },
   ];
   return (
-    <section className="relative py-16">
+    <section className="relative py-12 sm:py-16">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 md:grid-cols-4">
         {stats.map((s, i) => (
-          <Reveal key={s.label} delay={(i % 4) as 0 | 1 | 2 | 3} className="card p-6">
+          <Reveal key={s.label} delay={(i % 4) as 0 | 1 | 2 | 3} className="card h-full p-5 sm:p-6">
             <div className="font-mono text-[0.7rem] uppercase tracking-[0.15em] text-ink/50">{s.label}</div>
             <div className="headline grad-text mt-3 text-5xl"><CountUp n={s.n} /></div>
           </Reveal>

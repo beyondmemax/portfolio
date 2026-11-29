@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative py-28">
+    <section id="experience" className="relative py-20 sm:py-28">
       <div className="mx-auto grid max-w-6xl gap-16 px-6 lg:grid-cols-[1.8fr_1fr]">
         <div>
           <Reveal>

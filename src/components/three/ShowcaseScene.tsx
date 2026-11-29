@@ -8,17 +8,16 @@ import Studio from "./Studio";
 import { showcase } from "./showcaseList";
 import { specs } from "./specs";
 
-
-
 const N = showcase.length;
 const R = 7; // turntable radius
 
 /** progress = 0..1 through the pinned section, read every frame (no re-renders) */
-function Turntable({ progress }: { progress: RefObject<number> }) {
+function Turntable({ progress, lite }: { progress: RefObject<number>; lite: boolean }) {
   const ring = useRef<THREE.Group>(null);
   const items = useRef<(THREE.Group | null)[]>([]);
   const { viewport } = useThree();
-  const fit = Math.min(1, viewport.width / 7);
+  // phones: let the front board fill most of the screen width
+  const fit = Math.min(1, viewport.width / (lite ? 5.8 : 7));
 
   useFrame((state, dt) => {
     const p = progress.current ?? 0;
@@ -55,7 +54,7 @@ function Turntable({ progress }: { progress: RefObject<number> }) {
             <group key={b.kind} position={[Math.sin(a) * R, 0, Math.cos(a) * R]}>
               <group ref={(el) => { items.current[i] = el; }}>
                 <group rotation={[0.85, 0, 0]}>
-                  <Board3D kind={b.kind} quality={200} />
+                  <Board3D kind={b.kind} quality={lite ? 110 : 200} />
                 </group>
               </group>
             </group>
@@ -66,17 +65,17 @@ function Turntable({ progress }: { progress: RefObject<number> }) {
   );
 }
 
-export default function ShowcaseScene({ progress, active }: { progress: RefObject<number>; active: boolean }) {
+export default function ShowcaseScene({ progress, active, lite = false }: { progress: RefObject<number>; active: boolean; lite?: boolean }) {
   return (
     <Canvas
-      shadows
+      shadows={!lite}
       frameloop={active ? "always" : "never"}
-      dpr={[1, 2]}
+      dpr={lite ? [1, 1.5] : [1, 2]}
       camera={{ position: [0, 1.6, 9], fov: 35 }}
-      gl={{ antialias: true, alpha: true }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
     >
-      <Studio />
-      <Turntable progress={progress} />
+      <Studio lite={lite} />
+      <Turntable progress={progress} lite={lite} />
     </Canvas>
   );
 }

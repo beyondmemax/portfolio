@@ -24,7 +24,7 @@ function track(e: MouseEvent<HTMLElement>) {
 
 export default function ProjectCard({ project: p, index }: { project: Project; index: number }) {
   return (
-    <article onMouseMove={track} className="card group flex h-full flex-col p-7">
+    <article onMouseMove={track} className="card group flex h-full flex-col p-6 sm:p-7">
       <div className="relative flex items-center justify-between">
         <span className={`grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br ${catColor[p.category]} font-mono text-xs font-bold text-white shadow-lg shadow-[#3b5bfd]/20 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110`}>
           {String(index + 1).padStart(2, "0")}

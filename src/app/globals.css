@@ -19,6 +19,7 @@
 }
 
 html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 84px; }
 
 body {
   background: var(--color-bg);
@@ -122,17 +123,18 @@ body {
   display: inline-block; opacity: 0; filter: blur(12px); transform: translateY(40%) rotate(3deg);
   animation: wordIn 1s var(--ease) forwards;
 }
-.rise { opacity: 0; transform: translateY(20px); filter: blur(6px); animation: riseIn 0.9s var(--ease) forwards; }
+.rise { opacity: 0; transform: translateY(16px); animation: riseIn 0.7s var(--ease) forwards; }
 .fade-in { opacity: 0; animation: fadeIn 1.4s var(--ease) forwards; }
 .swap { animation: riseIn 0.6s var(--ease); }
 
 /* scroll reveals (blur → sharp) */
-.reveal { opacity: 0; filter: blur(10px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease); }
-.reveal-up { transform: translateY(48px); }
+.reveal { opacity: 0; transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal-up { transform: translateY(36px); }
 .reveal-left { transform: translateX(-48px); }
 .reveal-right { transform: translateX(48px); }
 .reveal-scale { transform: scale(0.92); }
-.reveal.visible { opacity: 1; transform: none; filter: none; }
+.reveal.visible { opacity: 1; transform: none; }
+.no-io .reveal { opacity: 1; transform: none; }
 .reveal.d1 { transition-delay: 0.08s; }
 .reveal.d2 { transition-delay: 0.16s; }
 .reveal.d3 { transition-delay: 0.24s; }
@@ -147,7 +149,7 @@ body {
 
 @keyframes fadeIn { to { opacity: 1; } }
 @keyframes wordIn { to { opacity: 1; filter: blur(0); transform: none; } }
-@keyframes riseIn { from { opacity: 0; transform: translateY(20px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes shimmer { to { background-position: -300% 0; } }
 @keyframes morph {
   0%,100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
@@ -159,9 +161,24 @@ body {
 @keyframes wheel { 0% { opacity: 0; transform: translateY(-3px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
 @keyframes ribbon { to { transform: translateX(-50%); } }
 
+/* mobile pre-rendered boards bob gently (cheap, GPU-composited) */
+.float-img { animation: riseIn 0.7s var(--ease) both, bob 6s ease-in-out 0.8s infinite; }
+@keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+/* ── phones: same look, far less GPU work ── */
+@media (max-width: 767px) {
+  .blob { animation: fadeIn 1s var(--ease) forwards; filter: blur(48px); }
+  .card { backdrop-filter: none; background: rgb(255 255 255 / 0.9); }
+  .card::before { display: none; }
+  .btn-ghost { backdrop-filter: none; background: #fff; }
+  .word { filter: none; transform: translateY(30%); }
+  @keyframes wordIn { to { opacity: 1; transform: none; } }
+  .grad-text { animation-duration: 14s; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .word, .rise, .fade-in, .reveal, .blob, .swap { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; transition: none !important; }
   .blob { filter: blur(70px) !important; }
-  .grad-text, .live-dot, .mouse span, .ribbon { animation: none; }
+  .grad-text, .live-dot, .mouse span, .ribbon, .float-img { animation: none; opacity: 1; }
 }

@@ -2,15 +2,18 @@
 
 import { Environment, Lightformer } from "@react-three/drei";
 
-/** Soft studio lighting with pastel reflections. Built in code, no HDR download. */
-export default function Studio() {
+/**
+ * Soft studio lighting with pastel reflections. Built in code, no HDR download.
+ * lite = phones: no shadow map, smaller reflection map.
+ */
+export default function Studio({ lite = false }: { lite?: boolean }) {
   return (
     <>
-      <ambientLight intensity={0.55} />
+      <ambientLight intensity={lite ? 0.75 : 0.55} />
       <directionalLight
         position={[5, 12, 7]}
         intensity={1.7}
-        castShadow
+        castShadow={!lite}
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.015}
@@ -22,7 +25,7 @@ export default function Studio() {
         shadow-camera-far={40}
       />
       <directionalLight position={[-8, 4, -4]} intensity={0.5} color="#a5b4ff" />
-      <Environment resolution={256}>
+      <Environment resolution={lite ? 64 : 256}>
         {/* bright studio backdrop so metal parts read as silver, not black */}
         <color attach="background" args={["#d9dde8"]} />
         <Lightformer form="rect" intensity={1.2} position={[0, 0, -8]} scale={[30, 12, 1]} color="#f4f6ff" />

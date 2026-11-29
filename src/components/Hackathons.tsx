@@ -1,4 +1,5 @@
 import { hackathons } from "@/data/site";
+import Link from "next/link";
 import Reveal from "./Reveal";
 
 export default function Hackathons() {
@@ -44,9 +45,12 @@ export default function Hackathons() {
                   <p className="mt-5 leading-relaxed text-ink/65">{h.description}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-1.5">
                     {h.stack.map((s) => <span key={s} className="chip">{s}</span>)}
+                  </div>
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <Link href="/projects/cropaganda" className="btn-primary !px-5 !py-2.5 !text-sm">Read the story <span aria-hidden>→</span></Link>
                     {h.link && (
-                      <a href={h.link} target="_blank" rel="noreferrer" className="ml-auto text-sm font-medium text-blue">
-                        Visit →
+                      <a href={h.link} target="_blank" rel="noreferrer" className="btn-ghost !px-5 !py-2.5 !text-sm">
+                        Visit ↗
                       </a>
                     )}
                   </div>

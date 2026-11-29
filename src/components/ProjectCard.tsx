@@ -1,6 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
+import Link from "next/link";
 import type { Project } from "@/data/site";
 
 const statusText: Record<Project["status"], string> = {
@@ -35,7 +36,12 @@ export default function ProjectCard({ project: p, index }: { project: Project; i
         </span>
       </div>
 
-      <h3 className="relative mt-7 text-2xl font-semibold tracking-tight">{p.title}</h3>
+      {/* the title link stretches over the whole card, so tapping anywhere opens the project page */}
+      <h3 className="mt-7 text-2xl font-semibold tracking-tight">
+        <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0 after:z-[1] after:rounded-[20px] focus-visible:outline-none">
+          {p.title}
+        </Link>
+      </h3>
       <p className="relative mt-2 font-medium text-ink/75">{p.tagline}</p>
       <p className="relative mt-3 text-sm leading-relaxed text-ink/55">{p.description}</p>
 
@@ -49,20 +55,21 @@ export default function ProjectCard({ project: p, index }: { project: Project; i
         {p.stack.map((s) => <li key={s} className="chip">{s}</li>)}
       </ul>
 
-      {(p.live || p.repo) && (
-        <div className="relative mt-auto flex gap-5 pt-7 text-sm font-medium">
-          {p.live && (
-            <a href={p.live} target="_blank" rel="noreferrer" className="group/l inline-flex items-center gap-1 text-blue">
-              Visit <span className="transition-transform group-hover/l:translate-x-1">→</span>
-            </a>
-          )}
-          {p.repo && (
-            <a href={p.repo} target="_blank" rel="noreferrer" className="text-ink/50 transition-colors hover:text-ink">
-              Source
-            </a>
-          )}
-        </div>
-      )}
+      <div className="relative mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-7 text-sm font-medium">
+        <span className="inline-flex items-center gap-1 text-blue">
+          Read the story <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </span>
+        {p.live && (
+          <a href={p.live} target="_blank" rel="noreferrer" className="relative z-[2] text-ink/50 transition-colors hover:text-ink">
+            Visit ↗
+          </a>
+        )}
+        {p.repo && (
+          <a href={p.repo} target="_blank" rel="noreferrer" className="relative z-[2] text-ink/50 transition-colors hover:text-ink">
+            Code ↗
+          </a>
+        )}
+      </div>
     </article>
   );
 }

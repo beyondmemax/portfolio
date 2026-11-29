@@ -60,8 +60,8 @@ export default function Showcase() {
 
   return (
     <section ref={ref} id="hardware" className="relative scroll-mt-0" style={{ height: `${showcase.length * 70 + 60}vh` }}>
-      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
+      <div className="glow-bg sticky top-0 flex h-[100svh] flex-col overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
           <div className="blob blob-2 left-[20%] top-[20%] h-[520px] w-[520px] bg-[#8b5cf6]/20" />
           <div className="blob right-[15%] bottom-[5%] h-[480px] w-[480px] bg-[#5ec8ff]/25" />
         </div>
@@ -91,7 +91,7 @@ export default function Showcase() {
               {showcase.map((s, i) => (
                 <span
                   key={s.kind}
-                  className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-10 bg-gradient-to-r from-[#3b5bfd] to-[#8b5cf6]" : "w-3 bg-ink/15"}`}
+                  className={`h-1.5 w-3 origin-left rounded-full transition-[transform,background-color] duration-500 ${i === active ? "mr-7 scale-x-[3.3] bg-[#5b5cf6]" : "bg-ink/15"}`}
                 />
               ))}
             </div>
@@ -108,16 +108,20 @@ export default function Showcase() {
  */
 function PhoneStage({ active }: { active: number }) {
   return (
-    <div className="phone-stage absolute inset-0">
+    <div className="phone-stage absolute inset-0 grid place-items-center">
+      {/* soft floor shadow: a plain gradient, no blur filter */}
+      <div aria-hidden className="phone-floor [grid-area:1/1]" />
       {showcase.map((b, i) => {
         const off = i - active;
+        const near = Math.abs(off) <= 1;
         return (
           <div
             key={b.kind}
-            className="phone-slide absolute inset-0 flex items-center justify-center px-8"
+            className="phone-slide w-[84%] max-w-[420px] [grid-area:1/1]"
             style={{
-              transform: `translateX(${off * 75}%) scale(${off === 0 ? 1 : 0.72})`,
-              opacity: off === 0 ? 1 : Math.abs(off) === 1 ? 0.35 : 0,
+              transform: `translate3d(${off * 70}%, 0, 0) scale(${off === 0 ? 1 : 0.72})`,
+              opacity: off === 0 ? 1 : near ? 0.3 : 0,
+              visibility: near ? "visible" : "hidden",
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -125,7 +129,7 @@ function PhoneStage({ active }: { active: number }) {
               src={`/boards/${b.kind}.webp`}
               alt={b.label}
               decoding="async"
-              className={`max-h-[62%] w-auto max-w-full object-contain drop-shadow-[0_24px_30px_rgba(40,50,120,0.22)] ${off === 0 ? "sway" : ""}`}
+              className={`mx-auto max-h-[46svh] w-auto max-w-full object-contain ${off === 0 ? "sway" : ""}`}
             />
           </div>
         );
@@ -133,4 +137,3 @@ function PhoneStage({ active }: { active: number }) {
     </div>
   );
 }
-

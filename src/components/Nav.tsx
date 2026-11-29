@@ -24,7 +24,7 @@ export default function Nav() {
       <nav
         className={`flex w-full max-w-5xl items-center justify-between rounded-full border px-3 py-2 pl-6 transition-all duration-500 ${
           scrolled
-            ? "border-white/80 bg-white/75 shadow-[0_8px_30px_-12px_rgb(15_18_34_/_0.18)] backdrop-blur-xl"
+            ? "border-white/80 bg-white/95 shadow-[0_8px_30px_-12px_rgb(15_18_34_/_0.18)] md:bg-white/75 md:backdrop-blur-xl"
             : "border-transparent bg-transparent"
         }`}
       >

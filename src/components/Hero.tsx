@@ -14,9 +14,9 @@ export default function Hero() {
   const device = useDevice();
 
   return (
-    <section ref={ref} id="top" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-16 pt-28 md:pb-0 md:pt-16">
+    <section ref={ref} id="top" className="glow-bg relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-16 pt-28 md:pb-0 md:pt-16">
       {/* pastel gradient blobs */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
         <div className="blob left-[-10%] top-[-10%] h-[560px] w-[560px] bg-[#8b5cf6]/30" />
         <div className="blob blob-2 right-[-8%] top-[10%] h-[520px] w-[520px] bg-[#5ec8ff]/35" />
         <div className="blob blob-3 bottom-[-20%] left-[30%] h-[600px] w-[600px] bg-[#3b5bfd]/20" />

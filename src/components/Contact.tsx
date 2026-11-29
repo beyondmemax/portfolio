@@ -14,7 +14,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="px-4 pb-16 pt-12">
-      <Reveal dir="scale" className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-ink px-6 py-24 text-center text-white sm:py-32">
+      <Reveal dir="scale" className="glow-dark relative mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-ink px-6 py-24 text-center text-white sm:py-32">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="blob left-[-10%] top-[-30%] h-[460px] w-[460px] bg-[#3b5bfd]/60" />
           <div className="blob blob-2 right-[-10%] bottom-[-40%] h-[480px] w-[480px] bg-[#8b5cf6]/50" />

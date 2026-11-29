@@ -165,6 +165,15 @@ body {
 .float-img { animation: riseIn 0.7s var(--ease) both, bob 6s ease-in-out 0.8s infinite; }
 @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 
+/* phone board turntable (see Showcase.tsx) */
+.phone-stage { perspective: 900px; }
+.phone-slide { transition: transform 0.7s var(--ease), opacity 0.7s var(--ease); will-change: transform, opacity; }
+.sway { animation: sway 7s ease-in-out infinite; transform-origin: 50% 60%; }
+@keyframes sway {
+  0%, 100% { transform: rotateY(-9deg) rotateX(4deg) translateY(0); }
+  50% { transform: rotateY(9deg) rotateX(-2deg) translateY(-10px); }
+}
+
 /* ── phones: same look, far less GPU work ── */
 @media (max-width: 767px) {
   .blob { animation: fadeIn 1s var(--ease) forwards; filter: blur(48px); }
@@ -180,5 +189,5 @@ body {
   html { scroll-behavior: auto; }
   .word, .rise, .fade-in, .reveal, .blob, .swap { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; transition: none !important; }
   .blob { filter: blur(70px) !important; }
-  .grad-text, .live-dot, .mouse span, .ribbon, .float-img { animation: none; opacity: 1; }
+  .grad-text, .live-dot, .mouse span, .ribbon, .float-img, .sway { animation: none; opacity: 1; }
 }

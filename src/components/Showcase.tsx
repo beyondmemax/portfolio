@@ -74,7 +74,8 @@ export default function Showcase() {
         </div>
 
         <div className="relative flex-1">
-          {mounted && device && <ShowcaseScene progress={progress} active={inView} lite={device === "mobile"} />}
+          {mounted && device === "desktop" && <ShowcaseScene progress={progress} active={inView} />}
+          {mounted && device === "mobile" && <PhoneStage active={active} />}
         </div>
 
         <div className="relative z-10 mx-auto mb-8 w-full sm:mb-10 max-w-6xl px-6">
@@ -100,3 +101,36 @@ export default function Showcase() {
     </section>
   );
 }
+
+/**
+ * Phones: pre-rendered shots of the same 3D boards, slid and swayed with CSS
+ * transforms (GPU-composited), so scrolling stays smooth on any phone.
+ */
+function PhoneStage({ active }: { active: number }) {
+  return (
+    <div className="phone-stage absolute inset-0">
+      {showcase.map((b, i) => {
+        const off = i - active;
+        return (
+          <div
+            key={b.kind}
+            className="phone-slide absolute inset-0 flex items-center justify-center px-8"
+            style={{
+              transform: `translateX(${off * 75}%) scale(${off === 0 ? 1 : 0.72})`,
+              opacity: off === 0 ? 1 : Math.abs(off) === 1 ? 0.35 : 0,
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/boards/${b.kind}.webp`}
+              alt={b.label}
+              decoding="async"
+              className={`max-h-[62%] w-auto max-w-full object-contain drop-shadow-[0_24px_30px_rgba(40,50,120,0.22)] ${off === 0 ? "sway" : ""}`}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
